@@ -165,11 +165,11 @@ func NewClient(config config.Config) *WooCommerce {
 			"User-Agent":   UserAgent,
 		}).
 		SetAllowGetMethodPayload(true).
-		SetTimeout(config.Timeout * time.Second).
+		SetTimeout(config.Timeout).
 		SetTransport(&http.Transport{
 			TLSClientConfig: &tls.Config{InsecureSkipVerify: !config.VerifySSL},
 			DialContext: (&net.Dialer{
-				Timeout: config.Timeout * time.Second,
+				Timeout: config.Timeout,
 			}).DialContext,
 		}).
 		OnBeforeRequest(func(client *resty.Client, request *resty.Request) error {
